@@ -68,18 +68,18 @@ export function CreateProjectForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-8">
       {/* Project Name */}
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-          プロジェクト名 <span className="text-red-500">*</span>
+        <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
+          プロジェクト名 <span className="text-pink-400">*</span>
         </label>
         <input
           type="text"
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
           placeholder="例: 沖縄旅行 2025"
           disabled={loading}
         />
@@ -87,7 +87,7 @@ export function CreateProjectForm() {
 
       {/* Description */}
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="description" className="block text-sm font-medium text-white mb-2">
           説明（任意）
         </label>
         <textarea
@@ -95,7 +95,7 @@ export function CreateProjectForm() {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none"
           placeholder="例: 3月の沖縄旅行の精算"
           disabled={loading}
         />
@@ -103,12 +103,12 @@ export function CreateProjectForm() {
 
       {/* Members */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          メンバー <span className="text-red-500">*</span>
+        <label className="block text-sm font-medium text-white mb-3">
+          メンバー <span className="text-pink-400">*</span>
         </label>
 
         {/* Member Input */}
-        <div className="flex gap-2 mb-3">
+        <div className="flex gap-3 mb-4">
           <input
             type="text"
             value={memberName}
@@ -119,14 +119,14 @@ export function CreateProjectForm() {
                 handleAddMember()
               }
             }}
-            className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
             placeholder="メンバー名を入力"
             disabled={loading}
           />
           <button
             type="button"
             onClick={handleAddMember}
-            className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors disabled:bg-gray-400"
+            className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-purple-600 text-white rounded-xl hover:from-cyan-500 hover:to-purple-500 transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105"
             disabled={loading}
           >
             追加
@@ -139,13 +139,13 @@ export function CreateProjectForm() {
             {members.map((member) => (
               <div
                 key={member.id}
-                className="flex items-center justify-between bg-gray-50 px-3 py-2 rounded-md"
+                className="flex items-center justify-between bg-white/5 border border-white/20 px-4 py-3 rounded-xl hover:bg-white/10 transition-all"
               >
-                <span className="text-sm text-gray-900">{member.name}</span>
+                <span className="text-sm text-white font-medium">{member.name}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveMember(member.id)}
-                  className="text-red-600 hover:text-red-800 text-sm"
+                  className="text-pink-400 hover:text-pink-300 text-sm font-medium transition-colors"
                   disabled={loading}
                 >
                   削除
@@ -156,29 +156,29 @@ export function CreateProjectForm() {
         )}
 
         {members.length === 0 && (
-          <p className="text-sm text-gray-500">メンバーを追加してください</p>
+          <p className="text-sm text-gray-400">メンバーを追加してください</p>
         )}
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md text-sm">
+        <div className="bg-pink-500/10 border border-pink-500/30 text-pink-300 px-4 py-3 rounded-xl text-sm">
           {error}
         </div>
       )}
 
       {/* Submit Button */}
-      <div className="flex gap-3 pt-4">
+      <div className="flex gap-4 pt-6">
         <button
           type="submit"
           disabled={loading}
-          className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors disabled:bg-gray-400 font-medium"
+          className="flex-1 bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 text-white py-3.5 px-6 rounded-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed font-semibold neon-glow"
         >
           {loading ? '作成中...' : 'プロジェクトを作成'}
         </button>
         <Link
           href="/"
-          className="px-4 py-2 text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
+          className="px-6 py-3.5 text-white bg-white/5 border border-white/20 rounded-xl hover:bg-white/10 transition-all font-medium"
         >
           キャンセル
         </Link>

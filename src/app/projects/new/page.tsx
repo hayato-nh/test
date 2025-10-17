@@ -14,14 +14,20 @@ export default async function NewProjectPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
+      {/* Animated Background Orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl float-animation"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl float-animation" style={{animationDelay: '1s'}}></div>
+      </div>
+
       {/* Header */}
-      <header className="bg-white shadow">
+      <header className="glass-strong sticky top-0 z-50 border-b border-white/10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="text-gray-600 hover:text-gray-900"
+              className="text-gray-400 hover:text-white transition-colors"
             >
               <svg
                 className="w-6 h-6"
@@ -37,7 +43,7 @@ export default async function NewProjectPage() {
                 />
               </svg>
             </Link>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold gradient-text neon-text">
               新規プロジェクト作成
             </h1>
           </div>
@@ -45,18 +51,32 @@ export default async function NewProjectPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-lg shadow-sm p-6">
+      <main className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="glass rounded-3xl p-8 border border-white/20">
           <CreateProjectForm />
         </div>
 
         {/* Tips */}
-        <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="text-sm font-semibold text-blue-900 mb-2">💡 ヒント</h3>
-          <ul className="text-sm text-blue-800 space-y-1">
-            <li>• プロジェクト名は後から変更できません</li>
-            <li>• メンバーは作成後も追加できます</li>
-            <li>• まずは大まかなメンバーを登録しましょう</li>
+        <div className="mt-8 glass rounded-2xl p-6 border border-cyan-500/30">
+          <h3 className="text-sm font-semibold text-cyan-400 mb-3 flex items-center gap-2">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ヒント
+          </h3>
+          <ul className="text-sm text-gray-300 space-y-2">
+            <li className="flex items-start gap-2">
+              <span className="text-purple-400">•</span>
+              <span>プロジェクト名は後から変更できません</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-pink-400">•</span>
+              <span>メンバーは作成後も追加できます</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-cyan-400">•</span>
+              <span>まずは大まかなメンバーを登録しましょう</span>
+            </li>
           </ul>
         </div>
       </main>
